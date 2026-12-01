@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Old Is Your Brain? Free Reaction Time Test | BrainAge</title>
+<meta name="description" content="Tap when the screen turns green. 5 rounds, one average, one brutally honest brain age. Most adults score 25–40. How old is YOUR brain? Free, no sign-up, 30 seconds.">
+<meta name="keywords" content="brain age test, reaction time test, how fast is my brain, reflex test, brain age quiz">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://brain.mimito6.uk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BrainAge">
+<meta property="og:title" content="How Old Is Your Brain? Take the 30-Second Test">
+<meta property="og:description" content="5 taps. One average. One brutally honest brain age. Most adults land between 25 and 40 — where do you land?">
+<meta property="og:url" content="https://brain.mimito6.uk/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Old Is Your Brain? Take the 30-Second Test">
+<meta name="twitter:description" content="5 taps. One average. One brutally honest brain age. Free, no sign-up.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Brain Age Test",
+  "url": "https://brain.mimito6.uk/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "A free 30-second reaction time test. Tap when the screen turns green for 5 rounds and get your brain age estimate."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a good reaction time?", "acceptedAnswer": { "@type": "Answer", "text": "The average adult reacts in about 250 milliseconds. Under 200 ms is excellent, over 350 ms is slower than average. On this test, under 230 ms usually maps to a brain age in the low 20s." } },
+    { "@type": "Question", "name": "Is this a real brain age test?", "acceptedAnswer": { "@type": "Answer", "text": "No. This is an entertainment estimate based only on your reaction speed. It is not a medical or cognitive assessment. Real cognitive age can only be measured by a professional." } },
+    { "@type": "Question", "name": "Why 5 rounds?", "acceptedAnswer": { "@type": "Answer", "text": "One tap can be luck. Five rounds average out lucky guesses and slow starts, so your result is far more stable." } },
+    { "@type": "Question", "name": "How can I get a faster reaction time?", "acceptedAnswer": { "@type": "Answer", "text": "Sleep well, stay hydrated, and practise. Even a few practice runs on this test usually shave 10–30 ms off your average." } }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#f4f2ed; --ink:#222522; --muted:#74776f; --line:#d8d9d0; --accent:#b8d65d; --red:#e5484d; --green:#30a46c; --blue:#3e63dd; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 16px 64px; }
+  header { text-align:center; padding:32px 0 8px; }
+  h1 { font-size:clamp(30px,7vw,44px); line-height:1.15; margin:0 0 8px; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:17px; margin:0 0 20px; }
+  .badge { display:inline-block; background:var(--ink); color:#fff; border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:12px; }
+  #game { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  #box { min-height:320px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; text-align:center; padding:32px 20px; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; background:var(--blue); color:#fff; transition:background .12s ease; }
+  #box.waiting { background:var(--red); }
+  #box.ready { background:var(--green); }
+  #box.done { background:var(--ink); cursor:default; }
+  #box .big { font-size:clamp(26px,6vw,34px); font-weight:800; line-height:1.2; }
+  #box .small { font-size:16px; opacity:.92; }
+  #box .ms { font-size:clamp(44px,12vw,64px); font-weight:800; line-height:1; }
+  #progress { display:flex; gap:6px; justify-content:center; padding:14px; }
+  #progress .dot { width:34px; height:8px; border-radius:99px; background:var(--line); }
+  #progress .dot.on { background:var(--accent); }
+  #progress .dot.done { background:var(--ink); }
+  #rounds { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:0 14px 16px; min-height:20px; }
+  #rounds .chip { background:var(--bg); border:1px solid var(--line); border-radius:99px; padding:3px 12px; font-size:14px; }
+  #result { display:none; padding:24px 20px; text-align:center; }
+  #result.show { display:block; }
+  #result .age { font-size:clamp(56px,15vw,84px); font-weight:800; line-height:1; margin:4px 0; }
+  #result .age small { font-size:20px; font-weight:600; color:var(--muted); }
+  #result .verdict { font-size:20px; font-weight:700; margin:8px 0 4px; }
+  #result .stats { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:16px 0; }
+  #result .stat { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px 16px; min-width:110px; }
+  #result .stat b { display:block; font-size:22px; }
+  #result .stat span { font-size:13px; color:var(--muted); }
+  .btnrow { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px; }
+  button { font:inherit; font-size:16px; font-weight:700; border:0; border-radius:99px; padding:12px 22px; cursor:pointer; }
+  #shareBtn { background:var(--accent); color:var(--ink); }
+  #copyBtn { background:var(--ink); color:#fff; }
+  #againBtn { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  #copied { display:none; color:var(--green); font-weight:700; margin-top:10px; }
+  #copied.show { display:block; }
+  section { margin-top:36px; }
+  h2 { font-size:22px; margin:0 0 10px; }
+  h3 { font-size:17px; margin:18px 0 6px; }
+  .steps { display:grid; gap:10px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .step b { font-size:18px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px; }
+  th, td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); }
+  th { background:var(--bg); }
+  tr:last-child td { border-bottom:0; }
+  .faq { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+  .faq p { margin:6px 0 0; color:var(--muted); }
+  .fine { font-size:13px; color:var(--muted); }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:20px; font-size:14px; color:var(--muted); text-align:center; }
+  footer a { color:var(--ink); }
+  .sister { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .sister a { background:var(--card); border:1px solid var(--line); border-radius:99px; padding:6px 14px; text-decoration:none; font-size:14px; }
+  @media (max-width:480px) {
+    #box { min-height:280px; }
+    .wrap { padding-bottom:48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">FREE &middot; NO SIGN-UP &middot; 30 SECONDS</div>
+    <h1>How Old Is Your Brain?</h1>
+    <p class="sub">Tap the moment the box turns green. Five rounds, one average, one brutally honest brain age. Most adults land between 25 and 40 &mdash; where do you land?</p>
+  </header>
+
+  <div id="game">
+    <div id="box" role="button" tabindex="0" aria-label="Reaction test area. Tap to start.">
+      <div class="big" id="boxBig">Tap to start</div>
+      <div class="small" id="boxSmall">5 rounds &middot; wait for green &middot; tap as fast as you can</div>
+    </div>
+    <div id="progress" aria-hidden="true">
+      <div class="dot" id="dot0"></div><div class="dot" id="dot1"></div><div class="dot" id="dot2"></div><div class="dot" id="dot3"></div><div class="dot" id="dot4"></div>
+    </div>
+    <div id="rounds"></div>
+    <div id="result">
+      <div class="fine">YOUR BRAIN AGE IS</div>
+      <div class="age"><span id="ageNum">&ndash;</span> <small>years old</small></div>
+      <div class="verdict" id="verdictTitle"></div>
+      <p id="verdictText" style="margin:0;color:var(--muted)"></p>
+      <div class="stats">
+        <div class="stat"><b id="statAvg">&ndash;</b><span>average</span></div>
+        <div class="stat"><b id="statBest">&ndash;</b><span>fastest tap</span></div>
+        <div class="stat"><b id="statRank">&ndash;</b><span>vs average adult</span></div>
+      </div>
+      <div class="btnrow">
+        <button id="shareBtn" type="button">Share my result</button>
+        <button id="copyBtn" type="button">Copy result</button>
+        <button id="againBtn" type="button">Play again</button>
+      </div>
+      <div id="copied">Copied! Paste it anywhere to challenge your friends.</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Tap to start.</b> The box turns red. Do nothing yet.</div>
+      <div class="step"><b>2. Wait for green.</b> It flips after a random 2&ndash;5 seconds. Tap the instant you see green &mdash; tap early and the round restarts.</div>
+      <div class="step"><b>3. Five rounds, one verdict.</b> We average your five taps and map the result to a brain age. Then share it and dare your friends to beat you.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What your time means</h2>
+    <table>
+      <tr><th>Average reaction</th><th>Brain age</th><th>What it means</th></tr>
+      <tr><td>Under 200 ms</td><td>18</td><td>Lightning. Faster than about 95% of adults.</td></tr>
+      <tr><td>200&ndash;229 ms</td><td>21</td><td>Elite reflexes.</td></tr>
+      <tr><td>230&ndash;259 ms</td><td>25</td><td>Sharp. Quicker than most people you know.</td></tr>
+      <tr><td>260&ndash;289 ms</td><td>30</td><td>Right around the adult average (~273 ms).</td></tr>
+      <tr><td>290&ndash;319 ms</td><td>35</td><td>Still quick, just not showing off.</td></tr>
+      <tr><td>320&ndash;349 ms</td><td>40</td><td>Steady and reliable.</td></tr>
+      <tr><td>350&ndash;389 ms</td><td>45</td><td>Relaxed pace.</td></tr>
+      <tr><td>390&ndash;429 ms</td><td>50</td><td>Taking it slow.</td></tr>
+      <tr><td>430&ndash;479 ms</td><td>55</td><td>Zen master of patience.</td></tr>
+      <tr><td>480&ndash;549 ms</td><td>60</td><td>Slow and steady wins the race.</td></tr>
+      <tr><td>550 ms or more</td><td>65+</td><td>Vintage brain. Classic model, still running.</td></tr>
+    </table>
+    <p class="fine">Average adult reaction time is about 250&ndash;273 ms. These bands are a fun estimate, not a medical measurement.</p>
+  </section>
+
+  <section>
+    <h2>Frequently asked questions</h2>
+    <div class="faq"><h3>What is a good reaction time?</h3><p>The average adult reacts in about 250 milliseconds. Under 200 ms is excellent, over 350 ms is slower than average. On this test, under 230 ms usually maps to a brain age in the low 20s.</p></div>
+    <div class="faq"><h3>Is this a real brain age test?</h3><p>No. This is an entertainment estimate based only on your reaction speed. It is not a medical or cognitive assessment. Real cognitive age can only be measured by a professional.</p></div>
+    <div class="faq"><h3>Why 5 rounds?</h3><p>One tap can be luck. Five rounds average out lucky guesses and slow starts, so your result is far more stable.</p></div>
+    <div class="faq"><h3>How can I get a faster reaction time?</h3><p>Sleep well, stay hydrated, and practise. Even a few practice runs on this test usually shave 10&ndash;30 ms off your average.</p></div>
+  </section>
+
+  <footer>
+    <p>BrainAge is a free entertainment test by Mimito. Your taps never leave your device &mdash; no account, no tracking, no data sent anywhere.</p>
+    <p class="fine">For entertainment only. Not a medical or cognitive assessment.</p>
+    <div class="sister">
+      <a href="https://contrast.mimito6.uk/">ContrastLab</a>
+      <a href="https://password.mimito6.uk/">PasswordLab</a>
+      <a href="https://grade.mimito6.uk/">GradeLab</a>
+      <a href="https://salary.mimito6.uk/">SalaryLab</a>
+    </div>
+    <p class="fine">&copy; 2026 Mimito</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var ROUNDS = 5;
+  var AVG_ADULT_MS = 273;
+
+  var box = document.getElementById('box');
+  var boxBig = document.getElementById('boxBig');
+  var boxSmall = document.getElementById('boxSmall');
+  var roundsEl = document.getElementById('rounds');
+  var resultEl = document.getElementById('result');
+
+  var state = 'idle'; // idle | waiting | ready | done
+  var round = 0;
+  var times = [];
+  var timer = null;
+  var greenAt = 0;
+  var lastAvg = null;
+  var lastAge = null;
+
+  // Pure functions (DOM-independent, unit-testable).
+  function brainAgeFor(avgMs) {
+    if (avgMs < 200) return 18;
+    if (avgMs < 230) return 21;
+    if (avgMs < 260) return 25;
+    if (avgMs < 290) return 30;
+    if (avgMs < 320) return 35;
+    if (avgMs < 350) return 40;
+    if (avgMs < 390) return 45;
+    if (avgMs < 430) return 50;
+    if (avgMs < 480) return 55;
+    if (avgMs < 550) return 60;
+    return 65;
+  }
+
+  function verdictFor(age) {
+    var map = {
+      18: ['Lightning Brain', 'Faster than about 95% of adults. Are you even human?'],
+      21: ['Elite Reflexes', 'Pro-gamer territory. Your brain is running on overdrive.'],
+      25: ['Sharp Mind', 'Quicker than most people you know. Nicely done.'],
+      30: ['Right On Average', 'Dead center of the adult range. Perfectly, boringly normal.'],
+      35: ['Still Quick', 'A little past peak, still faster than the group chat.'],
+      40: ['Steady and Reliable', 'Not flashy, but it gets the job done every time.'],
+      45: ['Relaxed Pace', 'Your brain prefers to think before it taps. Fair enough.'],
+      50: ['Taking It Slow', 'No rush. The green box is not going anywhere.'],
+      55: ['Zen Master of Patience', 'You have achieved a level of calm most people only dream of.'],
+      60: ['Slow and Steady', 'The tortoise had a point, honestly.'],
+      65: ['Vintage Brain', 'A classic model. Still running, still charming.']
+    };
+    return map[age] || map[30];
+  }
+
+  function rankVsAverage(avgMs) {
+    var diff = Math.round((avgMs - AVG_ADULT_MS) / AVG_ADULT_MS * 100);
+    if (diff <= -20) return 'Top ~5%';
+    if (diff <= -10) return 'Faster than most';
+    if (diff <= 10) return 'About average';
+    if (diff <= 25) return 'A bit slower';
+    return 'Slower than most';
+  }
+
+  function shareText() {
+    return 'My brain age is ' + lastAge + '! My average reaction time is ' + lastAvg + 'ms. Think you can beat me? Test yours: https://brain.mimito6.uk/';
+  }
+
+  function setBox(cls, big, small) {
+    box.className = cls;
+    boxBig.textContent = big;
+    boxSmall.textContent = small || '';
+  }
+
+  function paintDots() {
+    for (var i = 0; i < ROUNDS; i++) {
+      var d = document.getElementById('dot' + i);
+      if (!d) continue;
+      d.className = 'dot' + (i < times.length ? ' done' : (i === round - 1 && (state === 'waiting' || state === 'ready') ? ' on' : ''));
+    }
+  }
+
+  function paintChips() {
+    var html = '';
+    for (var i = 0; i < times.length; i++) {
+      html += '<span class="chip">Round ' + (i + 1) + ': ' + times[i] + ' ms</span>';
+    }
+    roundsEl.innerHTML = html;
+  }
+
+  function scheduleGreen() {
+    clearTimeout(timer);
+    var delay = 2000 + Math.random() * 3000; // 2-5 seconds
+    timer = setTimeout(function () {
+      state = 'ready';
+      greenAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      setBox('ready', 'TAP NOW!', '');
+      paintDots();
+    }, delay);
+  }
+
+  function startRound() {
+    state = 'waiting';
+    setBox('waiting', 'Wait for green...', 'Do NOT tap yet. Round ' + round + ' of ' + ROUNDS);
+    paintDots();
+    scheduleGreen();
+  }
+
+  function startGame() {
+    round = 1;
+    times = [];
+    lastAvg = null;
+    lastAge = null;
+    resultEl.className = '';
+    document.getElementById('copied').className = '';
+    paintChips();
+    startRound();
+  }
+
+  function tooSoon() {
+    clearTimeout(timer);
+    state = 'waiting';
+    setBox('waiting', 'Too soon!', 'You tapped before green. Same round, try again...');
+    paintDots();
+    timer = setTimeout(startRound, 1200);
+  }
+
+  function recordTap() {
+    var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+    var ms = Math.round(now - greenAt);
+    times.push(ms);
+    paintChips();
+    paintDots();
+    if (times.length >= ROUNDS) {
+      finish();
+    } else {
+      round++;
+      setBox('', ms + ' ms', 'Nice. Get ready for round ' + round + '...');
+      state = 'idle';
+      timer = setTimeout(startRound, 900);
+    }
+  }
+
+  function finish() {
+    state = 'done';
+    var sum = 0, best = times[0];
+    for (var i = 0; i < times.length; i++) { sum += times[i]; if (times[i] < best) best = times[i]; }
+    lastAvg = Math.round(sum / times.length);
+    lastAge = brainAgeFor(lastAvg);
+    var v = verdictFor(lastAge);
+    document.getElementById('ageNum').textContent = lastAge;
+    document.getElementById('verdictTitle').textContent = v[0];
+    document.getElementById('verdictText').textContent = v[1];
+    document.getElementById('statAvg').textContent = lastAvg + ' ms';
+    document.getElementById('statBest').textContent = best + ' ms';
+    document.getElementById('statRank').textContent = rankVsAverage(lastAvg);
+    setBox('done', 'Done!', 'Your brain age is ' + lastAge);
+    resultEl.className = 'show';
+    resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function onBoxTap() {
+    if (state === 'idle') { startGame(); return; }
+    if (state === 'waiting') { tooSoon(); return; }
+    if (state === 'ready') { recordTap(); return; }
+  }
+
+  box.addEventListener('click', onBoxTap);
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onBoxTap(); }
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function () {
+    clearTimeout(timer);
+    state = 'idle';
+    round = 0;
+    times = [];
+    paintChips();
+    paintDots();
+    setBox('', 'Tap to start', '5 rounds · wait for green · tap as fast as you can');
+    resultEl.className = '';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var text = shareText();
+    function done() { document.getElementById('copied').className = 'show'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  });
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    var text = shareText();
+    if (navigator.share) {
+      navigator.share({ title: 'My brain age is ' + lastAge + '!', text: text, url: 'https://brain.mimito6.uk/' }).catch(function () {});
+    } else {
+      document.getElementById('copyBtn').click();
+    }
+  });
+
+  // Expose pure functions for testing.
+  window.__brainAge = { brainAgeFor: brainAgeFor, verdictFor: verdictFor, rankVsAverage: rankVsAverage, ROUNDS: ROUNDS };
+})();
+</script>
+</body>
+</html>
